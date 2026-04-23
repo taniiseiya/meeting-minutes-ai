@@ -1,0 +1,239 @@
+.wrap {
+  padding: var(--s-7) 0 var(--s-9);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s-5);
+  align-items: end;
+  margin-bottom: var(--s-6);
+}
+
+.headerLeft {
+  display: flex;
+  gap: var(--s-6);
+  align-items: baseline;
+}
+
+.num {
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  color: var(--ink-4);
+  letter-spacing: 0.14em;
+  border-top: 1px solid var(--ink);
+  padding-top: var(--s-2);
+  min-width: 80px;
+  align-self: flex-start;
+}
+
+.title {
+  font-family: var(--font-serif-stack);
+  font-weight: 700;
+  font-size: var(--fs-h1);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.title em {
+  font-style: normal;
+  color: var(--teal);
+}
+
+.sub {
+  font-family: var(--font-mono-stack);
+  font-size: 0.78rem;
+  color: var(--ink-4);
+  letter-spacing: 0.06em;
+  margin-top: 6px;
+}
+
+.headerActions {
+  display: flex;
+  gap: var(--s-3);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border-radius: var(--r-2);
+  transition: all var(--dur-1) var(--ease-out);
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 10px 14px;
+  border: 1px solid var(--ink-4);
+  background: var(--bg-elev);
+  border-radius: var(--r-2);
+  font-family: var(--font-mono-stack);
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+  min-width: 280px;
+}
+
+/* Cards grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: var(--s-4);
+}
+
+.card {
+  display: block;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  padding: var(--s-5);
+  transition: all var(--dur-2) var(--ease-out);
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+
+.card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.cardTitle {
+  font-family: var(--font-serif-stack);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--ink);
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+}
+
+.cardSource {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono-stack);
+  font-size: 0.72rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+  font-family: var(--font-mono-stack);
+  font-size: 0.72rem;
+  color: var(--ink-4);
+  letter-spacing: 0.06em;
+}
+
+.cardMetaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cardSummary {
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: var(--ink-2);
+  margin-bottom: var(--s-4);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cardFoot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--border);
+}
+
+.cardStat {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cardStatNum {
+  font-family: var(--font-mono-stack);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.cardStatLabel {
+  font-size: 0.75rem;
+  color: var(--ink-4);
+  font-family: var(--font-mono-stack);
+  letter-spacing: 0.06em;
+}
+
+.tagRow {
+  margin-top: var(--s-3);
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-family: var(--font-mono-stack);
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  background: var(--paper);
+  color: var(--ink-3);
+  border-radius: 999px;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 720px) {
+  .header {
+    grid-template-columns: 1fr;
+  }
+  .headerLeft {
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+  .search {
+    min-width: 0;
+    width: 100%;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

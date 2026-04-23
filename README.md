@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# meeting-minutes-ai
 
-## Getting Started
+Zoom・Teams・Google Meet の会議録画をアップロードするだけで、AIが文字起こし・要約・決定事項・ToDoを自動生成する会議議事録自動化ツール。BLUETRUCK AI の北陸中小企業向けAIプロダクト第2弾。
 
-First, run the development server:
+> **本リポジトリは営業提案用のデモ版です。** 実際のAPI連携（文字起こしモデル・Zoom/Teams/Meet連携・Slack/Notion連携）はオフになっており、すべてモックデータで動作します。
+
+## デモサイト
+
+- `/` — ランディング（Hero / KPI / Problem-Solution / Features / Flow / CTA）
+- `/demo` — 模擬ファイルアップロード → 文字起こし → 要約・タブ付き議事録表示（6サンプル切替）
+- `/library` — 議事録庫（グリッド表示・決定事項/ToDo件数・タグ）
+- `/library/[id]` — 議事録詳細（要約・目次・決定・ToDo・発言録・参加者）
+
+## 出力される議事録の構成
+
+| セクション | 内容 |
+|---|---|
+| 要約 | 会議全体を3〜5文で |
+| 目次・要点 | 議題ごとの見出しと箇条書き |
+| 決定事項 | 承認・合意事項の一覧（決定者付き） |
+| ToDo | 担当者・期限付きのアクション項目 |
+| 発言録 | タイムスタンプ＋話者分離の全文トランスクリプト |
+
+## 開発
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev         # http://localhost:3000
+npm run build       # プロダクションビルド
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 技術スタック
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Next.js 16 (App Router) / TypeScript / Node.js 24
+- Lucide React（アイコン）
+- Noto Serif JP / Noto Sans JP / IBM Plex Mono
+- CSS Modules（Tailwind不使用）
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 本番運用
 
-## Learn More
+本番版は以下のAPI連携が必要です：
 
-To learn more about Next.js, take a look at the following resources:
+- 文字起こし: Whisper / Google STT / AssemblyAI などの日本語対応モデル
+- 要約・構造化: Claude Sonnet 4.6 など LLM
+- Zoom / Microsoft Graph / Google Meet API で録画取得
+- Slack / Notion / メール配信 API
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ライセンス
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
